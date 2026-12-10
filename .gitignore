@@ -1,0 +1,7 @@
+# Classes compilées par javac
+out/
+*.class
+
+# Fichiers des éditeurs
+.idea/
+.vscode/
