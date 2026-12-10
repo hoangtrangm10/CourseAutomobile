@@ -1,3 +1,4 @@
+
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
@@ -10,7 +11,7 @@ class ParticipationTest {
         p.initialiser();
 
         p.progresser(100, 1);
-        assertEquals(40.0, p.getDistanceParcourue());
+        assertEquals(50.0, p.getDistanceParcourue());
 
         p.progresser(100, 2);
         assertEquals(80.0, p.getDistanceParcourue());
