@@ -21,15 +21,26 @@ pipeline {
                 sh './test.sh'
             }
         }
+
+        stage('Construction image Docker') {
+            steps {
+                sh 'docker build -t course-automobile:ci-${BUILD_NUMBER} .'
+            }
+        }
+
+        stage('Verification conteneur') {
+            steps {
+                sh 'docker run --rm course-automobile:ci-${BUILD_NUMBER}'
+            }
+        }
     }
 
     post {
         success {
-            echo 'VALIDATION REUSSIE : compilation et tests OK'
+            echo 'CI REUSSIE : tests et execution Docker OK'
         }
-
         failure {
-            echo 'VALIDATION ECHOUEE : consulter Console Output'
+            echo 'CI ECHOUEE : consulter les journaux Jenkins'
         }
     }
 }
